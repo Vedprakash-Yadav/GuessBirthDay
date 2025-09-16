@@ -1,0 +1,22 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>🎂 Birthday Unlocker - Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    {% if success %}
+      <h1>🎉 Correct!</h1>
+      <p class="secret">Secret message:</p>
+      <p class="secret-text">{{ secret }}</p>
+    {% else %}
+      <h1>💔 Game Over</h1>
+      <p>No attempts left.</p>
+    {% endif %}
+    <a href="{{ url_for('index') }}">Create your own game</a>
+  </div>
+</body>
+</html>

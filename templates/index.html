@@ -1,0 +1,33 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>🎂 Birthday Unlocker - Setup</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>🎂 Create Birthday Unlocker</h1>
+    <form method="POST" action="/">
+      <label>Enter Your Birthday (DD-MM) </label><br>
+      <input type="text" name="birthday" placeholder="DD-MM" required><br>
+
+      <label>Max attempts (sender set)</label><br>
+      <input type="number" name="max_tries" min="1" value="3" required><br>
+
+      <label>Secret message</label><br>
+      <input type="text" name="secret" placeholder="Write a secret message" required><br>
+
+      <button type="submit">Create Game & Get Link</button>
+    </form>
+
+    {% if link %}
+      <div class="result">
+        <p>Share this link with your friend:</p>
+        <a href="{{ link }}">{{ link }}</a>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
